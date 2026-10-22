@@ -36,3 +36,272 @@
     transform: rotate(360deg);
   }
 }
+
+/* posts*/
+.fon{
+  width: 100%;
+  height: 653px;
+  background-color: #e5c2f1;
+}
+.form-posts{
+  position: absolute;
+  margin-top: 15%;
+  margin-left: 30%;
+  background-color: white;
+  padding: 30px;
+  width: 40%;
+  height: 13%;
+}
+
+.form-posts button{
+  width: 48%;
+  background-color: #e5c2f1;
+  border-radius: 3px;
+  padding: 5px 15px;
+  border-color: #e5c2f1;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.form-posts button a{
+  text-align: center;
+  text-decoration: none;
+  color: black;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 17px;
+  font-weight: 200;
+}
+
+/* registration*/
+.fon2{
+  width: 100%;
+  height: 653px;
+  background-color: #e5c2f1;
+}
+
+.photo{
+  width: 50%;
+  height: 90px;
+  float: left;
+}
+
+.reg{
+  width: 40%;
+  float: right;
+}
+
+.reg h3 {
+  width: 50%;
+  text-align: center;
+  margin: 10% 15%;
+}
+
+.form-registration{
+  position: absolute;
+  margin-top: 12%;
+  margin-left: 25%;
+  background-color: white;
+  width: 52%;
+  height: 52%;
+}
+
+.form-registration button{
+  width: 215px;
+  background-color: #e2a0f8;
+  border: 0cm;
+  border-radius: 3px;
+  padding: 10px 15px;
+  border-color: #e5c2f1;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.form-registration button a{
+  text-align: center;
+  text-decoration: none;
+  color: black;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 17px;
+  font-weight: 300;
+}
+
+.form-registration input[type="text"],
+input[type="password"] {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border: 1px solid #D1D1D1;
+  border-radius: 3px;
+  font-size: 15px;
+  background: #e5c2f1;
+}
+
+.form-registration ::placeholder{
+  color: black;
+}
+
+/* makepost*/
+.form-makepost{
+  align-items: center;
+  position: absolute;
+  margin-top: 12%;
+  margin-left: 25%;
+  background-color: white;
+  width: 45%;
+  height: 55%;
+}
+
+.form-makepost h3{
+  text-align: center;
+}
+
+.form-makepost button{
+  width: 215px;
+  background-color: #e2a0f8;
+  border: 0cm;
+  border-radius: 3px;
+  padding: 10px 15px;
+  border-color: #e5c2f1;
+  float: right;
+  margin-right: 6%;
+}
+
+.form-makepost button a{
+  text-align: center;
+  text-decoration: none;
+  color: black;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 17px;
+  font-weight: 300;
+}
+
+.form-makepost input[type="text"]{
+  margin-bottom: 20px;
+  width: 83%;
+  margin-top: 20px ;
+  margin-left: 5%;
+  padding: 12px 16px;
+  border: 1px solid #D1D1D1;
+  border-radius: 3px;
+  font-size: 15px;
+  background: #e5c2f1;
+}
+
+.form-group2{
+  width: 100%;
+}
+
+/* login(вход) */
+.log{
+  width: 70% ;
+  padding: 15px;
+  text-align: center;
+}
+
+.log a{
+  text-decoration: none;
+  color: #e2a0f8;
+}
+
+/* home */
+.fon3{
+  width: 100%;
+  height: 653px;
+  background-color: rgb(247, 243, 237);
+}
+
+.photo-head{
+  width: 190px;
+  height: 90px;
+  float: left;
+  padding:10px 20px;
+}
+
+.home-str-head{
+  width: 100%;
+  height: 100px;
+  background-color: rgb(247, 253, 27);
+}
+
+.home-str-head input{
+ float: left;
+ margin-left: 25%;
+ margin-top: 1.5%;
+}
+
+.home-str-head .search {
+ margin-top: 1.5%;
+}
+
+.h-but1 {
+  position: relative;
+  width: 100px;
+  background-color: #ffffff;
+  border: 0px;
+  border-radius: 3px;
+  padding: 10px 15px;
+  border-color: #e5c2f1;
+  float: right;
+  margin-right: 2%;
+  margin-top: -2%;
+}
+
+.h-but1 a{
+  text-align: center;
+  text-decoration: none;
+  color: black;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 17px;
+  font-weight: 300;
+}
+
+.h-but2{
+  position: relative;
+  width: 215px;
+  background-color: #936ca0;
+  border: 0cm;
+  border-radius: 3px;
+  padding: 10px 15px;
+  border-color: #e5c2f1;
+  float: right;
+  margin-right: 3%;
+  margin-top: -2%;
+}
+
+.h-but2 a{
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 17px;
+  font-weight: 300;
+}
+
+.h-a{
+  margin-left: 15%;
+  margin-top: 30%;
+  text-decoration: underline;
+  text-decoration-color:#936ca0 ;
+  text-underline-offset: 5px; 
+  font-weight: 600;
+  font-size: large;
+  text-decoration-thickness: 3px; 
+  color: #603f6c;
+}
+
+.h-a2{
+  margin-left: 10%;
+  text-decoration: none;
+  text-decoration-color:#936ca0 ;
+  font-weight: 600;
+  font-size: large; 
+  color: #603f6c;
+}
+
+.h-a3{
+  margin-left: 2%;
+  text-decoration: none;
+  text-decoration-color:#936ca0 ;
+  font-weight: 600;
+  font-size: large; 
+  color: #603f6c;
+}
