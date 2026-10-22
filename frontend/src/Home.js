@@ -1,12 +1,24 @@
 import './App.css';
-import kotik from "./котик.png"
+import './count-users.php'
+import { useEffect, useState } from 'react';
+import kot from "./котик.png"
+import kotik from "./картинка.webp"
 
-function home() {
+function Home() {
+  const [count, setCount] = useState(null);
+
+  useEffect(() => {
+    // Имитация запроса к серверу
+    setTimeout(() => setCount(Math.floor(Math.random() * 10) + 1), 500);
+  }, []);
+
   return (
    <div class="fon3">
       <header class="home-str-head">
        <div >
-         <img class="photo-head" src={kotik}/>
+         <a href="/home">
+          <img class="photo-head" src={kot}/>
+         </a>
        </div> 
 
         <form action="" method="get">
@@ -28,10 +40,28 @@ function home() {
       </header>
 
       <div >
-         <img src={kotik} width="70%" height="300px"/>
+         <img class="img-home" src={kotik}/>
+         <button type="submit" class="post3">
+            <a href='/posts'>+ Создать пост</a>
+          </button>
        </div> 
+
+       <div class="category">
+           <h3>Категории</h3>
+           <ul>
+            <li><a href="topic1.html">Все темы</a></li>
+            <li><a href="topic2.html">Учёба</a></li>
+            <li><a href="topic3.html">Програмирование</a></li>
+            <li><a href="topic4.html">Игры</a></li>
+           </ul>
+       </div>
+
+        <div class="online-counter">
+        Сейчас на сайте: <span id="users-count">{count}</span> человек
+      </div>
+
     </div>
   );
 }
 
-export default home;
+export default Home;
