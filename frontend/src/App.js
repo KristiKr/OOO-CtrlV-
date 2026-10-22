@@ -6,6 +6,7 @@ import Posts from './posts';
 import Login from './login';
 import Makepost from './makepost';
 import Registration from './registration';
+import About from './about';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/home" element={<Home />} />
           <Route path="/makepost" element={<Makepost/>} />
+          <Route path="/about" element={<About />} />
         </Routes>
     </BrowserRouter>
   );

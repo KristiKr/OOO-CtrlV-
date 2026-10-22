@@ -37,12 +37,36 @@
   }
 }
 
+header{
+  position: sticky;
+  top: 0; /* Прилипает к верхнему краю окна */
+  background-color: #e5c2f1;
+  width: 100%;
+  z-index: 1000; 
+}
+footer{
+  position: sticky;
+  bottom: 0; 
+  background-color: #e5c2f1;
+  width: 100%;
+  z-index: 1000;
+}
 /* posts*/
 .fon{
   width: 100%;
-  height: 653px;
+  height: 1000px;
   background-color: #e5c2f1;
 }
+
+.fonn{
+  width: 1225px;
+  background-size: cover; /* Изображение заполнит весь блок, возможно, обрезаясь */
+  background-attachment: fixed;
+  background-repeat:space; /* Запрещаем повторение */
+  background-position: center; /* Позиционируем по центру */
+  height: 1000px; /* Обязательно задайте высоту блока, иначе фон не отобразится */
+}
+
 .form-posts{
   position: absolute;
   margin-top: 15%;
@@ -50,7 +74,7 @@
   background-color: white;
   padding: 30px;
   width: 40%;
-  height: 13%;
+  height: 15%;
 }
 
 .form-posts button{
@@ -75,8 +99,8 @@
 /* registration*/
 .fon2{
   width: 100%;
-  height: 653px;
-  background-color: #e5c2f1;
+  height: 1000px;
+  background-color: #925ca4;
 }
 
 .photo{
@@ -86,7 +110,7 @@
 }
 
 .reg{
-  width: 40%;
+  width: 41%;
   float: right;
 }
 
@@ -98,7 +122,7 @@
 
 .form-registration{
   position: absolute;
-  margin-top: 12%;
+  margin-top: 8%;
   margin-left: 25%;
   background-color: white;
   width: 52%;
@@ -136,7 +160,7 @@ input[type="password"] {
 }
 
 .form-registration ::placeholder{
-  color: black;
+  color: #827c7c;
 }
 
 /* makepost*/
@@ -205,21 +229,22 @@ input[type="password"] {
 /* home */
 .fon3{
   width: 100%;
-  height: 653px;
+  height: 1000px;
   background-color: rgb(247, 243, 237);
 }
 
 .photo-head{
-  width: 190px;
-  height: 90px;
+  width: 150px;
+  height: 70px;
   float: left;
+  margin-left: 15px ;
   padding:10px 20px;
 }
 
 .home-str-head{
   width: 100%;
   height: 100px;
-  background-color: rgb(247, 253, 27);
+  background-color: rgb(247, 243, 237);
 }
 
 .home-str-head input{
@@ -236,10 +261,9 @@ input[type="password"] {
   position: relative;
   width: 100px;
   background-color: #ffffff;
-  border: 0px;
+  border:2px solid #603f6c;
   border-radius: 3px;
   padding: 10px 15px;
-  border-color: #e5c2f1;
   float: right;
   margin-right: 2%;
   margin-top: -2%;
@@ -304,4 +328,126 @@ input[type="password"] {
   font-weight: 600;
   font-size: large; 
   color: #603f6c;
+}
+
+.img-home{
+  width:95% ;
+  height:250px; 
+  margin-left: 2.5%;
+  border:2px solid #603f6c;
+  border-radius: 10px;
+}
+
+.post3{
+  position: relative;
+  width: 215px;
+  background-color: #936ca0;
+  border: 0cm;
+  border-radius: 6px;
+  padding: 10px 15px;
+  border-color: #e5c2f1;
+  float: right;
+  margin-right: 40%;
+  bottom: 65px;
+}
+
+.post3 a{
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 17px;
+  font-weight: 300;
+}
+
+.category{
+  width: 250px;
+  height: 350px;
+  margin: 2.5% 10px 2.5%  20px;
+
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.category h3 {
+  padding-top: 10px;
+  text-align: center;
+  color: #333;
+}
+
+.category ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px;
+}
+
+.category li {
+  margin-bottom: 10px;
+}
+
+.category a {
+  display: block;
+  padding: 10px 15px;
+  color: #444;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.category a:hover {
+  background: #f0f0f0;
+}
+
+.category a:first-child {
+  background: #e8cdf1;
+}
+
+.online-counter{
+  position:relative;
+  background-color: #ffffff;
+  width: 150px;
+  height: 50px;
+  border:2px solid #d8a4eb;
+  border-radius: 4px;
+  float: right;
+  margin-right: 3%;
+  bottom: 35%;
+  font-family:Arial, Helvetica, sans-serif;
+  padding: 10px;
+}
+
+/* about */
+body { 
+    font-family: Arial, sans-serif; 
+    max-width: 100%; 
+    margin: 0 auto; 
+    padding: 20px; 
+}
+
+
+
+h1 { 
+    text-align: center; 
+    margin-bottom: 40px; 
+}
+
+.students-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 24px; }
+    
+.card {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.card h3 { 
+    margin-top: 0; 
+    color: #2c3e50; 
+}
+
+.card p { 
+    color: #555; 
 }
