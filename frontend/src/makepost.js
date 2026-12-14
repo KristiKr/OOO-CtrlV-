@@ -1,5 +1,9 @@
 import './App.css';
+<<<<<<< HEAD
 import kotik from "./котик.jpg"
+=======
+import kotik from "./котик.png"
+>>>>>>> bc768c73a6757f49e881f50bfd2dcd07469b7b1d
 
 function makepost() {
   return (

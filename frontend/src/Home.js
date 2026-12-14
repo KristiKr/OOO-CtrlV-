@@ -1,8 +1,5 @@
 import './App.css';
-import './count-users.php'
-import { useEffect, useState } from 'react';
-import kot from "./котик.png"
-import kotik from "./картинка"
+import kotik from "./котик.png"
 
 function Home() {
   const [count, setCount] = useState(null);
