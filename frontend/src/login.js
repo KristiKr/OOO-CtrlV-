@@ -1,52 +1,102 @@
+import { useState } from 'react';
+import axios from 'axios';
+
 import './App.css';
 import kot from "./кот.jpg"
 import kotik from "./котик.png"
 
-function login() {
+function Login() {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const user = localStorage.getItem('user');
+
+  const handleLogin = async () => {
+    try {
+      const res = await axios.post('http://localhost:3000/api/users/login', {
+        username,
+        password,
+      });
+      localStorage.setItem('user', JSON.stringify(res.data));
+      alert('Вход выполнен');
+      window.location.href = '/home';
+    } catch (err) {
+      alert(err.response?.data?.error || 'Ошибка входа');
+    }
+  };
+
   return (
-    <div class="fon2">
-      <header class="home-str-head">
+    <div className="fon2">
+      <header className="home-str-head">
        <div >
          <a href="/home">
-          <img class="photo-head" src={kotik}/>
+          <img className="photo-head" src={kotik}/>
          </a>       </div> 
 
-        <form action="" method="get">
+        <form onSubmit={(e) => { e.preventDefault(); window.location.href = '/popular?s=' + encodeURIComponent(e.target.s.value); }}>
           <input name="s" placeholder="Найти обсуждение..." type="search"/>
-          <button type="submit" class="search">Поиск</button>
+          <button type="submit" className="search">Поиск</button>
         </form><br/>
 
-        <a href="/home" class="h-a">Главная</a>
-        <a href="popular" class="h-a2">Популярное</a>
-        <a href="about" class="h-a3">О нас</a> 
+        <a href="/home" className="h-a">Главная</a>
+        <a href="/popular" className="h-a2">Популярное</a>
+        <a href="/about" className="h-a3">О нас</a> 
 
-         <button type="submit" class="h-but2">
-            <a href="/">зарегистрироваться</a>
+        {user ? (
+          <button
+            type="button"
+            className="h-but1"
+            onClick={() => {
+              localStorage.removeItem('user');
+              window.location.href = '/home';
+            }}
+          >
+            Выйти
           </button>
+        ) : (
+          <>
+            <button type="submit" className="h-but2">
+              <a href="/">Зарегистрироваться</a>
+            </button>
 
-          <button class="h-but1">
-            <a href="login">войти</a>
-          </button>
+            <button className="h-but1">
+              <a href="/login">Войти</a>
+            </button>
+          </>
+        )}
       </header>
-      <div class="form-registration">
-       <div class="photo">
+      <div className="form-registration">
+       <div className="photo">
          <img src={kot}/>
        </div>       
-       <div class="reg">
+       <div className="reg">
           <h3>Вход</h3>
-          <div class="form-group">
-            <input type="text" id="name" required placeholder="Имя"></input>
+          <div className="form-group">
+            <input
+              type="text"
+              id="name"
+              required
+              placeholder="Имя"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
           </div>
 
-          <div class="form-group">
-            <input type="password" id="password" required placeholder="Пароль"></input>
+          <div className="form-group">
+            <input
+              type="password"
+              id="password"
+              required
+              placeholder="Пароль"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </div>
 
-          <button class="post2">
-            <a>войти</a>
+          <button className="post2" type="button" onClick={handleLogin}>
+            Войти
           </button>
 
-          <div class="log">
+          <div className="log">
             <p>Ты тут впервые? <br />
             Нажми <a href="/">сюда</a></p>
           </div>
@@ -56,4 +106,4 @@ function login() {
   );
 }
 
-export default login;
+export default Login;

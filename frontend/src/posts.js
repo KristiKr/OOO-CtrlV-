@@ -1,45 +1,81 @@
+import { useEffect, useState } from 'react';
 import './App.css';
-import kotik from "./котик.jpg"
+import kotik from "./котик.png";
 
-function posts() {
+function Posts() {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const stored = localStorage.getItem('user');
+    if (stored) setUser(JSON.parse(stored));
+  }, []);
+
   return (
-  <div class="fon">
-      <header class="home-str-head">
-       <div >
-         <a href="/home">
-          <img class="photo-head" src={kotik}/>
-         </a>       </div> 
+    <div className="fon">
+      <header className="home-str-head">
+        <div>
+          <a href="/home">
+            <img className="photo-head" src={kotik}/>
+          </a>
+        </div>
 
-        <form action="" method="get">
+        <form onSubmit={(e) => { e.preventDefault(); window.location.href = '/popular?s=' + encodeURIComponent(e.target.s.value); }}>
           <input name="s" placeholder="Найти обсуждение..." type="search"/>
-          <button type="submit" class="search">Поиск</button>
+          <button type="submit" className="search">Поиск</button>
         </form><br/>
 
-        <a href="/home" class="h-a">Главная</a>
-        <a href="popular" class="h-a2">Популярное</a>
-        <a href="about" class="h-a3">О нас</a> 
+        <a href="/home" className="h-a">Главная</a>
+        <a href="/popular" className="h-a2">Популярное</a>
+        <a href="/about" className="h-a3">О нас</a>
 
-         <button type="submit" class="h-but2">
-            <a href="/">зарегистрироваться</a>
+        {user ? (
+          <button
+            type="button"
+            className="h-but1"
+            onClick={() => {
+              localStorage.removeItem('user');
+              window.location.href = '/home';
+            }}
+          >
+            Выйти
           </button>
+        ) : (
+          <>
+            <button type="submit" className="h-but2">
+              <a href="/">Зарегистрироваться</a>
+            </button>
 
-          <button class="h-but1">
-            <a href="login">войти</a>
-          </button>
+            <button className="h-but1">
+              <a href="/login">Войти</a>
+            </button>
+          </>
+        )}
       </header>
-      <div class="form-posts">
-       <h3>Чтобы создать пост, ты должен быть зарегистрирован</h3>
-       <div>
-            <button class="post1">
-                <a href="makepost">я зарегистрирован(а)</a>
+
+      <div className="form-posts">
+        {user ? (
+          <>
+            <h3>Ты вошёл как {user.name || user.username}. Можно создать пост.</h3>
+            <button className="post1">
+              <a href="/makepost">Создать пост</a>
             </button>
-            <button class="post2">
-                <a href="/">зарегистрироваться</a>
-            </button>
-       </div>
+          </>
+        ) : (
+          <>
+            <h3>Чтобы создать пост, ты должен быть зарегистрирован</h3>
+            <div>
+              <button className="post1">
+                <a href="/makepost">Я зарегистрирован(а)</a>
+              </button>
+              <button className="post2">
+                <a href="/">Зарегистрироваться</a>
+              </button>
+            </div>
+          </>
+        )}
       </div>
-  </div>
+    </div>
   );
 }
 
-export default posts;
+export default Posts;

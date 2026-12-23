@@ -1,55 +1,81 @@
-
 import './App.css';
 import kotik from "./котик.png"
 
-function about() {
+function About() {
+  const user = localStorage.getItem('user');
+
   return (
-   <div class="fon3">
-      <header class="home-str-head">
+   <div className="fon3">
+      <header className="home-str-head">
        <div >
          <a href="/home">
-          <img class="photo-head" src={kotik}/>
+          <img className="photo-head" src={kotik}/>
          </a>
        </div> 
 
-        <form action="" method="get">
+        <form onSubmit={(e) => { e.preventDefault(); window.location.href = '/popular?s=' + encodeURIComponent(e.target.s.value); }}>
           <input name="s" placeholder="Найти обсуждение..." type="search"/>
-          <button type="submit" class="search">Поиск</button>
+          <button type="submit" className="search">Поиск</button>
         </form><br/>
 
-        <a href="/home" class="h-a">Главная</a>
-        <a href="popular" class="h-a2">Популярное</a>
-        <a href="about" class="h-a3">О нас</a> 
+        <a href="/home" className="h-a">Главная</a>
+        <a href="/popular" className="h-a2">Популярное</a>
+        <a href="/about" className="h-a3">О нас</a> 
 
-         <button type="submit" class="h-but2">
-            <a href="/">зарегистрироваться</a>
+        {user ? (
+          <button
+            type="button"
+            className="h-but1"
+            onClick={() => {
+              localStorage.removeItem('user');
+              window.location.href = '/home';
+            }}
+          >
+            Выйти
           </button>
+        ) : (
+          <>
+            <button type="submit" className="h-but2">
+              <a href="/">Зарегистрироваться</a>
+            </button>
 
-          <button class="h-but1">
-            <a href="login">войти</a>
-          </button>
+            <button className="h-but1">
+              <a href="/login">Войти</a>
+            </button>
+          </>
+        )}
       </header>
 
         <h1>О нас</h1>
 
-        <div class="students-grid">
-            <article class="card">
+        <div className="students-grid">
+            <article className="card">
                 <h3>Хваткова Кристина</h3>
                 <p>Любит фронтенд, занимается HTML/CSS/JS.</p>
             </article>
 
-            <article class="card">
+            <article className="card">
                 <h3>Нохрина Екатерина</h3>
                 <p>Занимается созданием БД, создаёт представления и хранимые функции.</p>
             </article>
 
-            <article class="card">
+            <article className="card">
                 <h3>Шкуматова Олеся</h3>
                 <p>Проектирование БД, создание дизайна для всех страниц сайта, помощь в создании БД</p>
+            </article>
+
+            <article className="card">
+                <h3>Лушин Дмитрий</h3>
+                <p>Бэкенд: Express.js, REST API, работа с PostgreSQL.</p>
+            </article>
+
+            <article className="card">
+                <h3>Акулов Захар</h3>
+                <p>Бэкенд: слоистая архитектура, контроллеры, репозитории.</p>
             </article>
         </div>
     </div>
   );
 }
 
-export default about;
+export default About;
